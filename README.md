@@ -2,6 +2,14 @@
 
 Power Ride brings live cycling power from a 4iiii PRECISION 3+ to the Forerunner 245. **Turn the cranks to wake the meter and Power Ride automatically connects over ANT+.** Use the standalone app for hands-free recording, or add the Power and Stats data fields to Garmin’s Bike activity to ride with its built-in course navigation.
 
+## Screenshots
+
+| Power | Stats |
+| :---: | :---: |
+| ![Power dashboard with five-second power, ride average and cadence](docs/screenshots/power.png) | ![Stats dashboard with speed, five-second heart rate and ride distance](docs/screenshots/stats.png) |
+
+Captured in the Forerunner 245 simulator with sample ride data.
+
 ## Features
 
 - **Power dashboard** with connection status, five-second power, ride average power, cadence, and recording time.
