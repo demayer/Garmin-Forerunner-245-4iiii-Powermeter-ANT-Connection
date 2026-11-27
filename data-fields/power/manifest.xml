@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <iq:application id="8c468bc9c85346849b9c6e0c14347452" type="datafield"
+        name="@Strings.AppName" entry="PowerFieldApp" launcherIcon="@Drawables.LauncherIcon"
+        minSdkVersion="3.1.0">
+        <iq:products>
+            <iq:product id="fr245"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="Ant"/>
+            <iq:uses-permission id="FitContributor"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+    </iq:application>
+</iq:manifest>

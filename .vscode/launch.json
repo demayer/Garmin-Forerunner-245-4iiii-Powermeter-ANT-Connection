@@ -1,0 +1,11 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Power Ride on Forerunner 245",
+            "type": "monkeyc",
+            "request": "launch",
+            "device": "fr245"
+        }
+    ]
+}

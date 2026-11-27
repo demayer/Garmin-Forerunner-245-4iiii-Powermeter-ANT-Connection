@@ -1,0 +1,3 @@
+project.manifest = manifest.xml
+base.sourcePath = source;shared/source;shared/ant
+base.resourcePath = resources;shared/resources;shared/ant/resources

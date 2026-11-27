@@ -1,0 +1,16 @@
+<resources>
+    <string id="AppName">Power Ride Power</string>
+    <string id="Power">Power</string>
+    <string id="Cadence">Cadence</string>
+    <string id="AveragePower">Average Power</string>
+    <string id="Watts">W</string>
+    <string id="Rpm">rpm</string>
+    <fitContributions>
+        <fitField id="0" displayInChart="true" sortOrder="0" precision="0"
+            chartTitle="@Strings.Power" dataLabel="@Strings.Power" unitLabel="@Strings.Watts" fillColor="#5599FF"/>
+        <fitField id="1" displayInChart="true" sortOrder="1" precision="0"
+            chartTitle="@Strings.Cadence" dataLabel="@Strings.Cadence" unitLabel="@Strings.Rpm" fillColor="#55AA55"/>
+        <fitField id="2" displayInActivitySummary="true" sortOrder="2" precision="0"
+            dataLabel="@Strings.AveragePower" unitLabel="@Strings.Watts"/>
+    </fitContributions>
+</resources>

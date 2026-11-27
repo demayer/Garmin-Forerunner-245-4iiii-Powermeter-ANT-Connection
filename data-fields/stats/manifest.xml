@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <iq:application id="5b12cede09fd4db38874f45886e67a48" type="datafield"
+        name="@Strings.AppName" entry="StatsFieldApp" launcherIcon="@Drawables.LauncherIcon"
+        minSdkVersion="3.1.0">
+        <iq:products>
+            <iq:product id="fr245"/>
+        </iq:products>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+    </iq:application>
+</iq:manifest>

@@ -1,0 +1,7 @@
+bin/
+*.der
+*.pem
+*.[sS][eE][tT]
+*.prg.debug.xml
+*.prg-settings.json
+
