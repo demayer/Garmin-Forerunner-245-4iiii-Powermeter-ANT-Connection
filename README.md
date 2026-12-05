@@ -12,11 +12,11 @@ Captured in the Forerunner 245 simulator with sample ride data.
 
 ## Features
 
-- **Power dashboard** with connection status, five-second power, ride average power, cadence, and recording time.
+- **Power dashboard** with connection status, five-second power, ride average power, cadence, and recording time. The status shows **Searching**, **Connected**, or **Disconnected**.
 - **Stats dashboard** with the current time, GPS speed, five-second heart rate, ride distance, and recording time.
 - **Auto Start in the standalone app** with a beep and vibration when the meter connects, a cancellable 10-second countdown, and a double beep when recording starts. If the meter drops out during a ride, a second countdown offers to save. You can also pause, resume, save, or discard yourself.
 - **Garmin course navigation in Bike** with the two Power Ride data screens alongside Garmin’s course map and pan/zoom. Courses sync through Garmin Connect.
-- **FIT recording** with the GPS track and ride metrics for Garmin Connect. The ANT+ receiver contributes power, cadence, and ride average power to the FIT file.
+- **FIT recording** with the GPS track and ride metrics for Garmin Connect. The ANT+ receiver contributes power, cadence, average power, and average cadence to the FIT file.
 
 ## ANT+ sensor ID
 
@@ -38,7 +38,7 @@ Use **UP/DOWN** to change the highlighted digit and **START** to advance. Press 
 
 Open Power Ride from the activity list to use **Auto Start**. The Forerunner 245 has no Connect IQ background event for an ANT+ power meter waking up. [Garmin background events](https://developer.garmin.com/connect-iq/articles/core-topics/Backgrounding.html)
 
-The cycling FIT activity contains the GPS points Garmin Connect uses to draw the route map, along with speed and distance. To capture the route from the start, open the stats screen outdoors and wait for a GPS fix before pressing **START**. Power, cadence, heart rate, and session average power are also stored in FIT developer fields. The average power includes zero watts while coasting and excludes stopped time and periods without valid readings. Garmin Connect's display of developer fields can depend on how the app is installed. The original FIT file contains those fields.
+The cycling FIT activity contains the GPS points Garmin Connect uses to draw the route map, along with speed and distance. To capture the route from the start, open the stats screen outdoors and wait for a GPS fix before pressing **START**. The app also records power, cadence, heart rate, average power, and average cadence as FIT developer fields. See [Power and cadence in Garmin Connect](#power-and-cadence-in-garmin-connect) for the installation that enables these charts and summaries.
 
 Power Ride saves to the watch's activity history for automatic Bluetooth upload to the paired Garmin Connect phone app. The watch manages upload timing. To request an immediate sync, hold **LIGHT** and choose **Sync**. [Automatic activity uploads](https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-908FCEC2-5661-48A9-BD34-4556635D70CC.html), [manual sync instructions](https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-02C19E1D-6E2D-465A-8177-460918E7DB5C.html)
 
@@ -49,9 +49,17 @@ Power Ride saves to the watch's activity history for automatic Bluetooth upload 
 3. Hold **UP**, open the activity settings, and create two **Data Screens** with a **1 Field** layout. Select **Connect IQ Fields → Power Ride Power** on one screen and **Connect IQ Fields → Power Ride Stats** on the other. [Customizing the Forerunner 245 data screens](https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-638CD68D-11B0-4D9C-B8B7-E28D15EC4566.html)
 4. Sync a course through Garmin Connect. In **Bike**, hold **UP** and choose **Navigation → Courses → your course → Do Course**, then press **START**. Use **UP/DOWN** to change screens. On Garmin's map, hold **UP** for **Pan/Zoom**. [Following a course](https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-674C66B5-0784-4441-B456-E0313B5902D9.html), [panning and zooming](https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-C404537E-A4F1-419D-84FB-995BAF3C9591.html)
 
-Garmin controls start, pause, save, and discard in Bike. Bike records GPS, speed, distance, and heart rate and syncs the saved ride through Garmin Connect. The Power field adds power, cadence, and average power as FIT developer fields. The original FIT file contains the developer fields, and their display in Garmin Connect can depend on how the field was installed.
+Garmin controls start, pause, save, and discard in Bike. Bike records GPS, speed, distance, and heart rate and syncs the saved ride through Garmin Connect. The Power field adds power, cadence, average power, and average cadence as FIT developer fields.
 
 The Power field uses the watch's tone and vibration settings to signal when the meter connects before a ride and when it goes quiet for more than ten seconds during a ride. The full-screen field shows **Press START** or **Power meter lost** as appropriate. If you pick a multi-field layout, Power shows five-second watts and Stats shows speed in the space assigned by Garmin.
+
+## Power and cadence in Garmin Connect
+
+Both recording modes write power and cadence samples and session averages to the original FIT file. Average power includes coasting at zero watts. Average cadence uses samples taken while pedalling. Recording pauses and missing readings are excluded.
+
+Garmin Connect gets the chart and summary definitions for these developer fields from the Connect IQ Store. USB sideloading records the data in the FIT file. For the charts and summaries to appear after syncing, install the corresponding app or Power data field through the Store before recording a new ride. [Garmin guide to FIT developer fields](https://developer.garmin.com/downloads/connect-iq/wearable-programming-for-the-active-lifestyle.pdf#page=53)
+
+For personal testing, export the standalone app and the Power data field as two signed `.iq` packages with separate beta manifest IDs, then submit them as beta apps in the Connect IQ developer dashboard. Download the beta builds from Garmin's Store website using that account. For Bike, select the beta Power field in the activity's Data Screens. The Stats field can be installed by USB. [Garmin beta app instructions](https://developer.garmin.com/connect-iq/core-topics/beta-apps/)
 
 ## Build in Visual Studio Code
 

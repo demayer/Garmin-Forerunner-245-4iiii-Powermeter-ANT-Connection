@@ -114,6 +114,13 @@ class PowerMeter {
         return _lastEventAt != null && now - _lastPacket < PACKET_TIMEOUT_MS;
     }
 
+    function connectionStatus(now) {
+        if (isConnected(now)) {
+            return :connected;
+        }
+        return _lastPacket == null ? :searching : :disconnected;
+    }
+
     function lastPacketAt() {
         return _lastPacket;
     }

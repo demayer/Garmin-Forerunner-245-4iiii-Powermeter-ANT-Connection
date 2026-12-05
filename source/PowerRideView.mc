@@ -295,7 +295,7 @@ class PowerRideView extends WatchUi.View {
         if (_page == STATS_PAGE) {
             RideDashboard.drawClock(dc);
         } else {
-            RideDashboard.drawConnection(dc, _meter.isConnected(now));
+            RideDashboard.drawConnection(dc, _meter.connectionStatus(now));
         }
 
         if (_dialog != null) {

@@ -8,13 +8,13 @@ class RideRecorder {
     private var _session = null;
     private var _powerField = null;
     private var _cadenceField = null;
-    private var _averageField = null;
+    private var _averagePowerField = null;
+    private var _averageCadenceField = null;
+    private var _averages;
     private var _heartRateField = null;
     private var _startAt = null;
     private var _elapsed = 0;
     private var _distance = 0.0f;
-    private var _powerSum = 0L;
-    private var _sampleCount = 0;
     private var _lastPower = null;
     private var _lastCadence = null;
     private var _lastHeartRate = null;
@@ -33,11 +33,14 @@ class RideRecorder {
             _cadenceField = _session.createField("Cadence", 1, FitContributor.DATA_TYPE_UINT8, {
                 :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "rpm", :nativeNum => 4
             });
-            _averageField = _session.createField("Average Power", 2, FitContributor.DATA_TYPE_UINT16, {
+            _averagePowerField = _session.createField("Average Power", 2, FitContributor.DATA_TYPE_UINT16, {
                 :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "W", :nativeNum => 20
             });
             _heartRateField = _session.createField("Heart Rate", 3, FitContributor.DATA_TYPE_UINT8, {
                 :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "bpm", :nativeNum => 3
+            });
+            _averageCadenceField = _session.createField("Average Cadence", 4, FitContributor.DATA_TYPE_UINT8, {
+                :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "rpm", :nativeNum => 18
             });
             if (resume()) {
                 return true;
@@ -97,10 +100,7 @@ class RideRecorder {
             return;
         }
         updateDistance();
-        if (watts != null) {
-            _powerSum += watts;
-            _sampleCount += 1;
-        }
+        _averages.sample(watts, rpm);
         // FIT's unsigned invalid values clear a stale reading during a dropout.
         var fitPower = watts == null ? PowerMeter.NO_POWER : watts;
         var fitCadence = rpm == null ? PowerMeter.NO_CADENCE : rpm;
@@ -120,10 +120,7 @@ class RideRecorder {
     }
 
     function averagePower() {
-        if (_sampleCount == 0) {
-            return null;
-        }
-        return ((_powerSum + _sampleCount / 2) / _sampleCount).toNumber();
+        return _averages == null ? null : _averages.power();
     }
 
     function finish(save) {
@@ -131,9 +128,13 @@ class RideRecorder {
             return false;
         }
         if (save) {
-            var average = averagePower();
-            if (average != null) {
-                _averageField.setData(average);
+            var averagePower = _averages.power();
+            var averageCadence = _averages.cadence();
+            if (averagePower != null) {
+                _averagePowerField.setData(averagePower);
+            }
+            if (averageCadence != null) {
+                _averageCadenceField.setData(averageCadence);
             }
             if (!_session.save()) {
                 return false;
@@ -156,13 +157,13 @@ class RideRecorder {
         _session = null;
         _powerField = null;
         _cadenceField = null;
-        _averageField = null;
+        _averagePowerField = null;
+        _averageCadenceField = null;
+        _averages = new MeterAverages();
         _heartRateField = null;
         _startAt = null;
         _elapsed = 0;
         _distance = 0.0f;
-        _powerSum = 0L;
-        _sampleCount = 0;
         _lastPower = null;
         _lastCadence = null;
         _lastHeartRate = null;

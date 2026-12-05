@@ -27,9 +27,14 @@ module RideDashboard {
         dc.setPenWidth(1);
     }
 
-    function drawConnection(dc, connected) {
-        label(dc, 120, 45, Graphics.FONT_TINY, connected ? "Connected" : "Searching",
-            connected ? GREEN : MUTED);
+    function drawConnection(dc, status) {
+        if (status == :connected) {
+            label(dc, 120, 45, Graphics.FONT_TINY, "Connected", GREEN);
+        } else if (status == :disconnected) {
+            label(dc, 120, 45, Graphics.FONT_TINY, "Disconnected", YELLOW);
+        } else {
+            label(dc, 120, 45, Graphics.FONT_TINY, "Searching", MUTED);
+        }
     }
 
     function drawClock(dc) {
