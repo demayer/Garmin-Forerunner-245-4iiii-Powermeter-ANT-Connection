@@ -5,6 +5,7 @@
         minSdkVersion="3.1.0">
         <iq:products>
             <iq:product id="fr245"/>
+            <iq:product id="fr245m"/>
         </iq:products>
         <iq:languages>
             <iq:language>eng</iq:language>
